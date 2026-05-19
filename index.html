@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartera Multibanco - Gestión de Cuentas</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sistema Cartera Multibanco</h1>
+        <div class="user-info">
+            <label for="buscarCedula">Cédula Usuario:</label>
+            <input type="text" id="buscarCedula" value="1001001002" placeholder="Digita la cédula">
+            <button id="btnCargarCuentas">Cargar Cuentas</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="form-section">
+            <h2 id="formTitle">Registrar Nueva Cuenta</h2>
+            <form id="cuentaForm">
+                <input type="hidden" id="originalCuentaId">
+
+                <div class="form-group">
+                    <label for="numeroCuenta">Número de Cuenta:</label>
+                    <input type="text" id="numeroCuenta" required placeholder="Ej: BCO-0003">
+                </div>
+
+                <div class="form-group">
+                    <label for="bancoId">Banco:</label>
+                    <select id="bancoId" required>
+                        <option value="">Seleccione un banco...</option>
+                        <option value="1">Bancolombia</option>
+                        <option value="2">Davivienda</option>
+                        <option value="3">Nequi</option>
+                        <option value="4">BBVA</option>
+                        <option value="5">Banco de Bogotá</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="saldoCuenta">Saldo Inicial ($):</label>
+                    <input type="number" id="saldoCuenta" step="0.01" required value="0">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="btnGuardar">Guardar Cuenta</button>
+                    <button type="button" id="btnCancelar" class="hidden">Cancelar Edición</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <h2>Mis Cuentas Bancarias</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Número de Cuenta</th>
+                            <th>Banco</th>
+                            <th>Saldo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCuentasBody">
+                        <tr>
+                            <td colspan="4" class="text-center">Ingresa una cédula y presiona "Cargar Cuentas"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+/* --- Variables de Diseño y Configuración Global --- */
+:root {
+    --primary-color: #1e3a8a;    /* Azul oscuro institucional */
+    --secondary-color: #3b82f6;  /* Azul brillante para acciones */
+    --success-color: #10b981;    /* Verde para éxitos y saldos */
+    --danger-color: #ef4444;     /* Rojo para eliminaciones o cancelaciones */
+    --background-color: #f3f4f6; /* Gris muy claro para el fondo */
+    --text-color: #1f2937;       /* Gris oscuro para el texto principal */
+    --border-radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --- Encabezado --- */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 1.8rem;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+}
+
+.user-info input {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+/* --- Contenedor Principal (Layout de 2 Columnas) --- */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+/* Cuando la pantalla sea de computadora, se divide en 2 columnas */
+@media (min-width: 768px) {
+    .container {
+        grid-template-columns: 1fr 2fr;
+    }
+}
+
+section {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+}
+
+/* --- Formularios --- */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--secondary-color);
+}
+
+/* --- Botones --- */
+button {
+    cursor: pointer;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#btnCargarCuentas, #btnGuardar {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+#btnCargarCuentas:hover, #btnGuardar:hover {
+    background-color: #2563eb;
+}
+
+#btnCancelar {
+    background-color: #6b7280;
+    color: white;
+    margin-left: 0.5rem;
+}
+
+#btnCancelar:hover {
+    background-color: #4b5563;
+}
+
+/* Clases de utilidad para los botones de la tabla */
+.btn-edit {
+    background-color: #f59e0b;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+    margin-right: 0.3rem;
+}
+.btn-edit:hover { background-color: #d97706; }
+
+.btn-delete {
+    background-color: var(--danger-color);
+    color: white;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+}
+.btn-delete:hover { background-color: #dc2626; }
+
+/* --- Tablas --- */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.8rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    background-color: #f9fafb;
+    color: #4b5563;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f9fafb;
+}
+
+.text-center {
+    text-align: center;
+    color: #6b7280;
+    padding: 2rem;
+}
+
+/* --- Clases de Utilidad Ocultar/Mostrar --- */
+.hidden {
+    display: none !important;
+}
